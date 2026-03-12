@@ -18,7 +18,7 @@ class LeaderboardController(
     */
     //New
     @GetMapping
-    fun getLeaderboardNew(): List<GameResult> {
+    fun getLeaderboard(): List<GameResult> {
         val list: List<GameResult> = gameResultService.getGameResults();
         return list.sortedWith(compareByDescending<GameResult> { it.score }.thenBy { it.timeInSeconds })
     }
